@@ -1,26 +1,19 @@
-"use client"
-import React, { useEffect } from "react"
-import { Topbar } from "@/components/layout/Topbar"
-import { useAppStore } from "@/lib/store"
+import type { Metadata } from "next";
+import { DashboardShell } from "@/components/layout/DashboardShell";
 
-export default function DashboardLayout({ children }: { children: React.ReactNode }) {
-  const { theme } = useAppStore()
+export const metadata: Metadata = {
+  title: "Driver Dashboard",
+  description: "Manage active parking reservations, live fee meters, and session history.",
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 
-  useEffect(() => {
-    // Ensure the light theme applies correctly to the dashboard
-    if (theme === "dark") {
-      document.documentElement.classList.add("dark")
-    } else {
-      document.documentElement.classList.remove("dark")
-    }
-  }, [theme])
-
-  return (
-    <div className="min-h-screen bg-background relative flex flex-col items-center">
-      <Topbar />
-      <main className="flex-1 w-full max-w-7xl px-4 py-8">
-        {children}
-      </main>
-    </div>
-  )
+export default function DashboardLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return <DashboardShell>{children}</DashboardShell>;
 }

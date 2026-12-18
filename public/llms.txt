@@ -1,0 +1,29 @@
+# ParkPulse (ParkFlow)
+
+> Real-time, serverless Smart Car Parking Management System built with Next.js 16, React 19, TypeScript, Tailwind CSS v4, and Firebase (Authentication & Cloud Firestore).
+
+ParkPulse enables drivers to view live parking slot availability, reserve a slot with vehicle registration, monitor an active live billing meter, pay via ParkPulse Wallet, UPI, or card, and receive a 15-minute digital QR exit pass. Facility operators get a dedicated Admin Command Center with live utilization, daily and lifetime revenue tracking, Pulse Analytics charts, and a historical Facilities Heatmap.
+
+## Core Capabilities
+
+- **Real-Time Slot Availability**: Synchronizes `available` and `occupied` bays instantaneously via Cloud Firestore `onSnapshot` listeners and prevents duplicate active bookings per driver.
+- **Live Billing Meter & Pricing Engine**: Tracks elapsed parking duration in real time using `baseFee + ceil(hours) * hourlyRate` (default: ₹10 base fee + ₹5/hour, minimum 1 hour), with admin-configurable global rates, promotional coupons (`FIRSTTIME50`, `WEEKENDPARK`), and 18% GST calculation.
+- **Multi-Mode Checkout & QR Exit Pass**: Supports ParkPulse Wallet, UPI (GPay / PhonePe), and Credit/Debit Cards, automatically freeing the slot and issuing a 15-minute verified QR exit pass (`PARKPULSE_EXIT_PASS`).
+- **Admin Command Center**: Includes live occupancy percentage, today's and lifetime INR revenue, 7-day Pulse Analytics (Area & Bar charts), a historical slot-usage Facilities Heatmap, slot inventory management, active booking monitoring, and user role management (`user` / `admin`).
+
+## Public Routes
+
+- `/` — Landing page detailing ParkPulse capabilities, booking workflow, pricing logic, and FAQs.
+- `/auth` — Driver and administrator sign-in and account registration.
+- `/sitemap.xml` — XML sitemap for public routes.
+
+## Authenticated Routes (Noindex)
+
+- `/dashboard`, `/dashboard/slots`, `/dashboard/booking`, `/dashboard/history` — Driver portal.
+- `/admin`, `/admin/slots`, `/admin/bookings`, `/admin/heatmap`, `/admin/users`, `/admin/analytics`, `/admin/settings` — Facility administrator portal.
+
+## Frequently Asked Questions
+
+- **How does ParkPulse sync slots?** Using Firebase Cloud Firestore real-time `onSnapshot` listeners on the `parkingSlots` and `bookings` collections.
+- **How are fees calculated?** `subtotal = baseFee + max(1, ceil(hours)) * hourlyRate`, minus optional coupon discount, plus 18% GST.
+- **What currency and payment options are supported?** Indian Rupees (`₹` / INR) via ParkPulse Wallet, UPI (GPay / PhonePe), and Credit/Debit Cards.

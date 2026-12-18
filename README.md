@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ParkPulse — Smart Car Parking Management System
+
+**ParkPulse** (also branded as **ParkFlow** in UI modules) is a real-time, serverless car parking management system built with **Next.js 16 (App Router)**, **React 19**, **TypeScript**, **Tailwind CSS v4**, and **Firebase (Authentication & Cloud Firestore)**.
+
+## Key Features
+
+- **Real-Time Slot Availability**: Live Firestore listeners (`onSnapshot`) keep slot status (`available` / `occupied`) synchronized across driver and administrator dashboards while preventing duplicate active bookings per driver.
+- **Live Billing Meter & Automated Exit Engine**: Tracks elapsed duration and computes charges dynamically (`baseFee + ceil(hours) * hourlyRate`, defaulting to ₹10 base + ₹5/hr, minimum 1 hour), with coupon support (`FIRSTTIME50`, `WEEKENDPARK`) and 18% GST.
+- **Multi-Mode Checkout & Digital QR Exit Pass**: Supports ParkPulse Wallet, UPI (GPay / PhonePe), and Credit/Debit Cards, freeing the slot and issuing a 15-minute QR exit pass (`PARKPULSE_EXIT_PASS`).
+- **Admin Command Center**: Live utilization rate, daily & lifetime INR revenue, 7-day Pulse Analytics charts, historical slot-usage Facilities Heatmap, slot inventory management, active booking monitor, and user role management.
+- **SEO & GEO Ready**:
+  - **Technical SEO**: Next.js Metadata API (`metadataBase`, `title.template`, Open Graph, Twitter cards, canonical URLs), `src/app/robots.ts`, `src/app/sitemap.ts`, `src/app/manifest.ts`, and dynamic `opengraph-image.tsx` / `twitter-image.tsx` via `next/og`. Private `/dashboard/*` and `/admin/*` routes are marked `noindex, nofollow`.
+  - **GEO (Generative Engine Optimization)**: Server-rendered landing content (`src/app/page.tsx`) with Schema.org JSON-LD (`WebSite`, `SoftwareApplication`, `FAQPage`, and optional `ParkingFacility`), `public/llms.txt` for AI assistants, and explicit crawler allowances in `robots.ts`.
+  - **Local / Geographic Signals**: Optional `NEXT_PUBLIC_FACILITY_*` environment variables inject `geo.*` meta tags and `ParkingFacility` `PostalAddress` / `GeoCoordinates` structured data.
 
 ## Getting Started
 
-First, run the development server:
+1. **Install dependencies**:
+   ```bash
+   npm install
+   ```
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+2. **Configure environment variables**:
+   Copy `.env.example` to `.env.local` and configure your Firebase project credentials plus optional SEO/GEO settings:
+   ```env
+   NEXT_PUBLIC_SITE_URL="https://your-domain.com"
+   NEXT_PUBLIC_FACILITY_CITY=""
+   NEXT_PUBLIC_FACILITY_REGION=""
+   NEXT_PUBLIC_FACILITY_COUNTRY="IN"
+   NEXT_PUBLIC_FACILITY_LAT=""
+   NEXT_PUBLIC_FACILITY_LNG=""
+   ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3. **Run the development server**:
+   ```bash
+   npm run dev
+   ```
+   Open [http://localhost:4000](http://localhost:4000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+4. **Production build**:
+   ```bash
+   npm run build
+   npm run start
+   ```
