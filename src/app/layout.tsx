@@ -8,6 +8,7 @@ const inter = Inter({ subsets: ["latin"] });
 
 const siteUrl = getSiteUrl();
 const geo = getGeoConfig();
+const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -50,6 +51,9 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
+  ...(googleVerification
+    ? { verification: { google: googleVerification } }
+    : {}),
   ...(Object.keys(geo.metaTags).length > 0 ? { other: geo.metaTags } : {}),
 };
 
