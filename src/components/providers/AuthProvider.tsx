@@ -67,12 +67,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   }, [user, isInitializing, pathname, router])
 
-  if (isInitializing) {
+  const requiresAuthGate =
+    pathname.startsWith("/dashboard") || pathname.startsWith("/admin")
+
+  if (isInitializing && requiresAuthGate) {
     return (
       <div className="flex h-screen w-screen items-center justify-center bg-background">
         <div className="flex flex-col items-center gap-4 animate-pulse">
           <Car className="h-12 w-12 text-primary animate-bounce delay-100" />
-          <p className="text-muted-foreground font-medium">Loading ParkFlow...</p>
+          <p className="text-muted-foreground font-medium">Loading ParkPulse...</p>
         </div>
       </div>
     )

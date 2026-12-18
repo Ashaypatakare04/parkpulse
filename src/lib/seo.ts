@@ -28,6 +28,11 @@ export const SITE_CONFIG = {
 } as const;
 
 export function getSiteUrl(): string {
+  const defaultFallback =
+    process.env.NODE_ENV === "production"
+      ? "https://parkflow-app.vercel.app"
+      : "http://localhost:4000";
+
   const rawUrl =
     process.env.NEXT_PUBLIC_SITE_URL ||
     (process.env.VERCEL_PROJECT_PRODUCTION_URL
@@ -36,7 +41,7 @@ export function getSiteUrl(): string {
     (process.env.VERCEL_URL
       ? `https://${process.env.VERCEL_URL}`
       : undefined) ||
-    "http://localhost:4000";
+    defaultFallback;
 
   return rawUrl.replace(/\/+$/, "");
 }

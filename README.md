@@ -23,7 +23,7 @@
 2. **Configure environment variables**:
    Copy `.env.example` to `.env.local` and configure your Firebase project credentials plus optional SEO/GEO settings:
    ```env
-   NEXT_PUBLIC_SITE_URL="https://your-domain.com"
+   NEXT_PUBLIC_SITE_URL="https://parkflow-app.vercel.app"
    NEXT_PUBLIC_FACILITY_CITY=""
    NEXT_PUBLIC_FACILITY_REGION=""
    NEXT_PUBLIC_FACILITY_COUNTRY="IN"
