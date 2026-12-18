@@ -8,7 +8,9 @@ const inter = Inter({ subsets: ["latin"] });
 
 const siteUrl = getSiteUrl();
 const geo = getGeoConfig();
-const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
+const googleVerification =
+  process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim() ||
+  "DK_Yz_C6tkRXtVVJG5t5uWFcEpKoAjdFkfJ6RCozqr4";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -51,9 +53,9 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  ...(googleVerification
-    ? { verification: { google: googleVerification } }
-    : {}),
+  verification: {
+    google: googleVerification,
+  },
   ...(Object.keys(geo.metaTags).length > 0 ? { other: geo.metaTags } : {}),
 };
 
