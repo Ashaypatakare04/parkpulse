@@ -106,13 +106,29 @@ export function buildLandingJsonLd(siteUrl: string) {
 
   const graph: Record<string, unknown>[] = [
     {
+      "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
+      name: SITE_CONFIG.name,
+      alternateName: SITE_CONFIG.alternateName,
+      url: `${siteUrl}/`,
+      logo: {
+        "@type": "ImageObject",
+        url: `${siteUrl}/icon`,
+        width: 192,
+        height: 192,
+      },
+    },
+    {
       "@type": "WebSite",
       "@id": `${siteUrl}/#website`,
       name: SITE_CONFIG.name,
-      alternateName: SITE_CONFIG.alternateName,
-      url: siteUrl,
+      alternateName: [SITE_CONFIG.alternateName, "ParkPulse Smart Parking"],
+      url: `${siteUrl}/`,
       description: SITE_CONFIG.description,
       inLanguage: "en",
+      publisher: {
+        "@id": `${siteUrl}/#organization`,
+      },
     },
     {
       "@type": "SoftwareApplication",
